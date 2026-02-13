@@ -1,73 +1,143 @@
-# React + TypeScript + Vite
+# Hierarchical Combobox
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-ready hierarchical tree/combobox component built with React + TypeScript.
 
-Currently, two official plugins are available:
+Live Demo:
+https://hierarchical-combobox-blush.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Hierarchical tree structure
+- Expand / collapse nodes
+- Lazy loading (async children)
+- Loading state handling
+- Error handling
+- Accessible (ARIA tree roles)
+- High contrast mode
+- Unit tested with Vitest
+- Component isolation using Storybook
+- TypeScript support
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React
+- TypeScript
+- Vite
+- Storybook
+- Vitest
+- Testing Library
+- Vercel (deployment)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/navneetchinchole04/hierarchical-combobox.git
+cd hierarchical-combobox
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Run development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Run Storybook:
+
+npm run storybook
+
+
+Run tests:
+
+npx vitest
+
+---
+
+Architecture
+
+The component uses:
+
+- nodes map for O(1) lookup
+
+- childrenMap for tree relationships
+
+- Lazy loading via async API simulation
+
+- Flattened tree rendering
+
+- ARIA tree accessibility roles
+
+- Controlled expand state
+
+---
+
+Accessibility
+
+Implements:
+
+- role="tree"
+
+- role="treeitem"
+
+- aria-expanded
+
+- Keyboard interaction support
+
+- High contrast mode
+
+---
+
+Testing
+
+Tested using:
+
+- Vitest
+
+- @testing-library/react
+
+- @testing-library/user-event
+
+Covered scenarios:
+
+- Renders root nodes
+
+- Expands nodes
+
+- Shows loading state
+
+- Correct ARIA roles
+
+---
+
+Deployment
+
+Deployed using Vercel.
+
+Production URL:
+https://hierarchical-combobox-blush.vercel.app
+
+---
+
+Author
+
+Navneet Chinchole
+GitHub: https://github.com/navneetchinchole04
+
+
+---
+
+# 🚀 After Adding
+
+Run:
+
+```bash
+git add .
+git commit -m "docs: add professional README"
+git push
+
